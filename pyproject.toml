@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytorch-model-lab"
+version = "0.1.0"
+description = "Small, runnable lessons for learning machine learning with PyTorch."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9,<4",
+    "numpy>=1.26,<3",
+    "scikit-learn>=1.6,<2",
+    "torch>=2.6,<3",
+]
+
+[project.scripts]
+model-lab = "model_lab.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/model_lab"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
